@@ -155,7 +155,7 @@ export const CalendarScreen: React.FC<CalendarScreenProps> = ({
               className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#145338]/25 bg-[#E6DEC8]/90 px-3 py-1 text-[11px] font-medium text-[#145338]"
             >
               <Eye className="h-3.5 w-3.5" />
-              <span>Modo prueba activo (24 días abiertos)</span>
+             
               <button
                 type="button"
                 onClick={onToggleDevPreview}
