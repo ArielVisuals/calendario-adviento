@@ -32,9 +32,9 @@ export const ADVENT_DAYS: AdventDay[] = [
     title: 'Día 1 — Primera sorpresa',
     message:
       'Espacio reservado para la sorpresa del día 1. Aquí irá tu dedicatoria personal y el detalle con el que arrancamos diciembre.',
-    couponCategory: 'Suscripción',
-    couponTitle: '1 mes gratis',
-    couponSubtitle: 'de tu serie favorita',
+    couponCategory: 'Regalo',
+    couponTitle: '1 Crepa de Nutella',
+    couponSubtitle: 'Cinepolis',
     couponStub: 'DÍA 01',
     couponType: 'gift',
     couponTheme: 'mint',
