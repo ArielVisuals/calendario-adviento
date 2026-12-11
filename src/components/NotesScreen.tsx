@@ -83,23 +83,7 @@ export const NotesScreen: React.FC<NotesScreenProps> = ({
           Volver a la portada
         </button>
 
-        <button
-          type="button"
-          onClick={onToggleDevPreview}
-          className="tactile-press flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full text-[12px] font-medium text-[#6F645B] hover:text-[#145338]"
-        >
-          {devPreview ? (
-            <>
-              <EyeOff className="h-3.5 w-3.5" />
-              Desactivar modo prueba (fechas reales)
-            </>
-          ) : (
-            <>
-              <Eye className="h-3.5 w-3.5" />
-              Activar modo prueba (desbloquear los 24 días)
-            </>
-          )}
-        </button>
+        
       </div>
     </motion.section>
   );
