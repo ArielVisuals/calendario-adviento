@@ -61,7 +61,7 @@ export const ADVENT_DAYS: AdventDay[] = [
   },
   {
     day: 3,
-    date: '2026-12-03',
+    date: '2026-12-17',
     title: 'Día 3 — Sorpresa de invierno',
     message:
       'Espacio reservado para la sorpresa del día 3. Listo para editar con tu mensaje real.',
@@ -77,7 +77,7 @@ export const ADVENT_DAYS: AdventDay[] = [
   },
   {
     day: 4,
-    date: '2026-12-04',
+    date: '2026-12-17',
     title: 'Día 4 — Nota guardada',
     message:
       'Espacio reservado para la sorpresa del día 4. Puedes cambiar el tipo de cupón y su mensaje en cualquier momento.',
@@ -93,7 +93,7 @@ export const ADVENT_DAYS: AdventDay[] = [
   },
   {
     day: 5,
-    date: '2026-12-05',
+    date: '2026-12-17',
     title: 'Día 5 — Regalo envuelto',
     message:
       'Espacio reservado para la sorpresa del día 5. Ideal para un vale de cena o un obsequio pequeño.',
@@ -110,7 +110,7 @@ export const ADVENT_DAYS: AdventDay[] = [
   },
   {
     day: 6,
-    date: '2026-12-06',
+    date: '2026-12-17',
     title: 'Día 6 — Espíritu navideño',
     message:
       'Espacio reservado para la sorpresa del día 6. Se desbloquea en tu lista de cupones al abrirlo.',
@@ -127,7 +127,7 @@ export const ADVENT_DAYS: AdventDay[] = [
   },
   {
     day: 7,
-    date: '2026-12-07',
+    date: '2026-12-17',
     title: 'Día 7 — Bastón de caramelo',
     message:
       'Espacio reservado para la sorpresa del día 7. Celda destacada en el ritmo Bento de portada.',
@@ -144,7 +144,7 @@ export const ADVENT_DAYS: AdventDay[] = [
   },
   {
     day: 8,
-    date: '2026-12-08',
+    date: '2026-12-17',
     title: 'Día 8 — Espacio disponible',
     message: 'Contenido por definir en la Fase 2.',
     couponCategory: 'Vale',
@@ -159,7 +159,7 @@ export const ADVENT_DAYS: AdventDay[] = [
   },
   {
     day: 9,
-    date: '2026-12-09',
+    date: '2026-12-17',
     title: 'Día 9 — Espacio disponible',
     message: 'Contenido por definir en la Fase 2.',
     couponCategory: 'Detalle',
@@ -174,7 +174,7 @@ export const ADVENT_DAYS: AdventDay[] = [
   },
   {
     day: 10,
-    date: '2026-12-10',
+    date: '2026-12-17',
     title: 'Día 10 — Espacio disponible',
     message: 'Contenido por definir en la Fase 2.',
     couponCategory: 'Cita',
@@ -190,7 +190,7 @@ export const ADVENT_DAYS: AdventDay[] = [
   },
   {
     day: 11,
-    date: '2026-12-11',
+    date: '2026-12-17',
     title: 'Día 11 — Espacio disponible',
     message: 'Contenido por definir en la Fase 2.',
     couponCategory: 'Música',
