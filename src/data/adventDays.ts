@@ -48,9 +48,9 @@ export const ADVENT_DAYS: AdventDay[] = [
     date: '2026-12-02',
     title: 'Día 2 — Detalle breve',
     message:
-      'Espacio reservado para la sorpresa del día 2. Listo para editar en src/data/adventDays.ts.',
+      'Yo siempre elijo es tu turno <3.',
     couponCategory: 'Antojo',
-    couponTitle: 'Café y pan dulce',
+    couponTitle: 'Tarde de peliculas',
     couponSubtitle: 'a tu elección',
     couponStub: 'DÍA 02',
     couponType: 'treat',
