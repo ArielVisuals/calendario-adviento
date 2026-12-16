@@ -111,7 +111,7 @@ export const BentoDayCard: React.FC<BentoDayCardProps> = ({
           isLarge ? 'text-[38px]' : 'text-[30px]'
         } ${
           isDarkPattern
-            ? 'text-[#E53B35] drop-shadow-[0_1px_0_rgba(255,244,232,0.18)]'
+            ? 'text-[#F54E45] drop-shadow-[0_1px_2px_rgba(32,5,8,0.65)]'
             : 'text-[#D63333]'
         } ${dayItem.charm === 'gift' ? 'translate-x-5' : ''} ${
           dayItem.charm === 'santa-hat' ? '-translate-y-4' : ''

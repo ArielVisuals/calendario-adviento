@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Gift, Sparkles, X } from 'lucide-react';
+import { Film, Gift, Sparkles, X } from 'lucide-react';
 import type { AdventDay } from '../types/advent';
 import { formatDayDateLabel } from '../lib/advent';
 import { HolidayCharm } from './illustrations/HolidayCharms';
@@ -53,7 +53,7 @@ export const SurpriseModal: React.FC<SurpriseModalProps> = ({
                 : { type: 'spring', bounce: 0, duration: 0.34 }
             }
             onClick={(e) => e.stopPropagation()}
-            className="paper-surface relative w-full max-w-[370px] overflow-hidden rounded-[24px] border border-[#DDD3BD] p-6 text-center shadow-[0_24px_48px_-12px_rgba(12,26,18,0.45)]"
+            className="paper-surface no-scrollbar relative max-h-[88dvh] w-full max-w-[370px] overflow-y-auto rounded-[24px] border border-[#DDD3BD] p-6 text-center shadow-[0_24px_48px_-12px_rgba(12,26,18,0.45)]"
           >
             {/* Botón cerrar 44x44 */}
             <button
@@ -92,6 +92,25 @@ export const SurpriseModal: React.FC<SurpriseModalProps> = ({
                 {dayItem.message}
               </p>
             </div>
+
+            {dayItem.videoSrc && (
+              <div className="mt-4 overflow-hidden rounded-[16px] border border-[#D8CCB4] bg-[#17120F] shadow-[0_8px_20px_-8px_rgba(20,14,10,0.35)]">
+                <video
+                  key={dayItem.videoSrc}
+                  src={dayItem.videoSrc}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="aspect-video w-full bg-black object-contain"
+                />
+                {dayItem.videoCaption && (
+                  <div className="flex items-center justify-center gap-1.5 bg-[#231B16] px-3 py-1.5 text-[11px] font-medium tracking-wide text-[#E6DEC8]">
+                    <Film className="h-3 w-3 text-[#E23832]" />
+                    <span>{dayItem.videoCaption}</span>
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* Tarjeta resumen del cupón desbloqueado */}
             <div className="mt-5 rounded-[16px] border border-dashed border-[#145338]/35 bg-[#E6DEC8]/65 px-4 py-3.5">

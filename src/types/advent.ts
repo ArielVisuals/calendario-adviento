@@ -47,6 +47,10 @@ export interface AdventDay {
   pattern: CardPattern;
   /** Ilustración decorativa opcional sobre la celda */
   charm?: CharmType;
+  /** Ruta pública opcional de video (ej. "/videos/cine.mp4") */
+  videoSrc?: string;
+  /** Etiqueta breve opcional para el reproductor de video */
+  videoCaption?: string;
   /** Marca temporal de Fase 1 antes de llenar los 24 regalos reales */
   isPlaceholder?: boolean;
 }

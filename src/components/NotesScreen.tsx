@@ -26,7 +26,7 @@ export const NotesScreen: React.FC<NotesScreenProps> = ({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.22 }}
-      className="px-5 pt-7 pb-8"
+      className="px-5 pt-7 pb-28"
       style={{ paddingTop: 'max(28px, env(safe-area-inset-top))' }}
     >
       <header className="text-center">
@@ -86,6 +86,11 @@ export const NotesScreen: React.FC<NotesScreenProps> = ({
         <button
           type="button"
           onClick={onToggleDevPreview}
+          aria-label={
+            devPreview
+              ? 'Desactivar modo prueba'
+              : 'Activar modo prueba para ver los 24 días'
+          }
           className="tactile-press flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full text-[12px] font-medium text-[#6F645B] hover:text-[#145338]"
         >
           {devPreview ? (

@@ -9,6 +9,7 @@ interface SurprisesScreenProps {
   openedDays: number[];
   redeemedDays: number[];
   onToggleRedeem: (day: number) => void;
+  onPreviewDay?: (dayItem: AdventDay) => void;
   onGoToCalendar: () => void;
 }
 
@@ -17,6 +18,7 @@ export const SurprisesScreen: React.FC<SurprisesScreenProps> = ({
   openedDays,
   redeemedDays,
   onToggleRedeem,
+  onPreviewDay,
   onGoToCalendar,
 }) => {
   const unlockedItems = days.filter((item) => openedDays.includes(item.day));
@@ -27,7 +29,7 @@ export const SurprisesScreen: React.FC<SurprisesScreenProps> = ({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.22 }}
-      className="px-5 pt-7 pb-8"
+      className="px-5 pt-7 pb-28"
       style={{ paddingTop: 'max(28px, env(safe-area-inset-top))' }}
     >
       <header className="mb-6 text-center">
@@ -70,6 +72,7 @@ export const SurprisesScreen: React.FC<SurprisesScreenProps> = ({
               dayItem={item}
               isRedeemed={redeemedDays.includes(item.day)}
               onToggleRedeem={onToggleRedeem}
+              onPreviewDay={onPreviewDay}
             />
           ))}
         </div>

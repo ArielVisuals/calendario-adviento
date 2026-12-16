@@ -67,9 +67,9 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       {/* Fondo exterior verde bosque con copos sutiles */}
-      <div className="forest-snowflake-bg flex min-h-dvh w-full justify-center sm:items-center sm:px-4 sm:py-6">
+      <div className="forest-snowflake-bg flex min-h-dvh w-full justify-center sm:items-center sm:px-4 sm:py-4">
         {/* Contenedor móvil centrado max-w-[430px] en papel crema */}
-        <main className="paper-surface relative flex min-h-dvh w-full max-w-[430px] flex-col overflow-hidden sm:h-[852px] sm:min-h-0 sm:rounded-[34px] sm:shadow-[0_28px_60px_-14px_rgba(7,25,16,0.65)] sm:ring-1 sm:ring-white/15">
+        <main className="paper-surface relative flex h-dvh w-full max-w-[430px] flex-col overflow-hidden sm:h-[min(852px,calc(100dvh-32px))] sm:rounded-[34px] sm:shadow-[0_28px_60px_-14px_rgba(7,25,16,0.65)] sm:ring-1 sm:ring-white/15">
           <div className="no-scrollbar flex-1 overflow-y-auto">
             <AnimatePresence mode="wait">
               {!hasEntered ? (
@@ -90,6 +90,9 @@ export function App() {
                   openedDays={openedDays}
                   redeemedDays={redeemedDays}
                   onToggleRedeem={handleToggleRedeem}
+                  onPreviewDay={(dayItem) =>
+                    setSelectedDay({ item: dayItem, justUnlocked: false })
+                  }
                   onGoToCalendar={() => setActiveTab('calendar')}
                 />
               ) : (

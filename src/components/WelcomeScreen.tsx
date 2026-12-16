@@ -27,15 +27,15 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onStart }) => {
         transition={{ type: 'spring', bounce: 0, duration: 0.55 }}
         className="mt-1 flex w-full items-center justify-center"
       >
-        <ChristmasTreeIllustration className="h-auto w-[265px] max-w-[78%] select-none" />
+        <ChristmasTreeIllustration className="h-auto w-[245px] max-w-[74%] select-none" />
       </motion.div>
 
       {/* Bloque tipográfico bicolor + copy cálido */}
       <div className="mt-2 flex flex-col items-center">
-        <h1 className="font-display-serif text-[46px] leading-[0.95] font-black tracking-[-0.03em] text-[#D63333] uppercase">
+        <h1 className="font-display-serif text-[44px] leading-[0.95] font-black tracking-[-0.03em] text-[#D63333] uppercase">
           {WELCOME_CONTENT.serifTitle}
         </h1>
-        <p className="font-editorial-script -mt-1.5 text-[36px] leading-none text-[#145338]">
+        <p className="font-editorial-script mt-1.5 text-[34px] leading-none text-[#145338]">
           {WELCOME_CONTENT.scriptSubtitle}
         </p>
 

@@ -22,7 +22,7 @@ export const FloatingBottomNav: React.FC<FloatingBottomNavProps> = ({
 }) => {
   return (
     <div
-      className="pointer-events-none sticky bottom-0 z-30 flex justify-center px-4 pt-3"
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex justify-center bg-gradient-to-t from-[#F4F1E8]/90 via-[#F4F1E8]/45 to-transparent px-4 pt-6"
       style={{ paddingBottom: 'max(18px, env(safe-area-inset-bottom))' }}
     >
       <nav

@@ -84,7 +84,7 @@ export const CalendarScreen: React.FC<CalendarScreenProps> = ({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.22 }}
-      className="px-4 pt-6 pb-8"
+      className="px-4 pt-6 pb-28"
       style={{ paddingTop: 'max(24px, env(safe-area-inset-top))' }}
     >
       {/* Cabecera con contador regresivo */}
