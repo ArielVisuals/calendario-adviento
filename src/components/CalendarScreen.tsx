@@ -1,13 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Eye, EyeOff } from 'lucide-react';
 import type { AdventDay } from '../types/advent';
-import {
-  formatDayDateLabel,
-  getCountdownToChristmas,
-  isDayAvailable,
-} from '../lib/advent';
+import { formatDayDateLabel, isDayAvailable } from '../lib/advent';
 import { BentoDayCard } from './BentoDayCard';
+import { ChristmasCountdown } from './ChristmasCountdown';
 
 interface CalendarScreenProps {
   days: AdventDay[];
@@ -24,7 +21,6 @@ export const CalendarScreen: React.FC<CalendarScreenProps> = ({
   onToggleDevPreview,
   onOpenDay,
 }) => {
-  const [countdown, setCountdown] = useState(() => getCountdownToChristmas());
   const [shakingDay, setShakingDay] = useState<number | null>(null);
   const [lockedNotice, setLockedNotice] = useState<string | null>(null);
 
@@ -33,20 +29,13 @@ export const CalendarScreen: React.FC<CalendarScreenProps> = ({
   const noticeTimer = useRef<number | null>(null);
 
   useEffect(() => {
-    const interval = window.setInterval(() => {
-      setCountdown(getCountdownToChristmas());
-    }, 15000);
-    return () => window.clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
     return () => {
       if (secretTapTimer.current) window.clearTimeout(secretTapTimer.current);
       if (noticeTimer.current) window.clearTimeout(noticeTimer.current);
     };
   }, []);
 
-  const handleHeaderSecretTap = () => {
+  const handleHeaderSecretTap = useCallback(() => {
     secretTapCount.current += 1;
     if (secretTapTimer.current) window.clearTimeout(secretTapTimer.current);
     secretTapTimer.current = window.setTimeout(() => {
@@ -57,92 +46,38 @@ export const CalendarScreen: React.FC<CalendarScreenProps> = ({
       secretTapCount.current = 0;
       onToggleDevPreview();
     }
-  };
+  }, [onToggleDevPreview]);
 
-  const handleCardPress = (dayItem: AdventDay) => {
-    const available = isDayAvailable(dayItem, devPreview);
-    if (!available) {
-      setShakingDay(dayItem.day);
-      setLockedNotice(
-        `Aún falta para el día ${dayItem.day} (abre el ${formatDayDateLabel(dayItem.date)})`
-      );
-      window.setTimeout(() => setShakingDay(null), 380);
+  const handleCardPress = useCallback(
+    (dayItem: AdventDay) => {
+      const available = isDayAvailable(dayItem, devPreview);
+      if (!available) {
+        setShakingDay(dayItem.day);
+        setLockedNotice(
+          `Aún falta para el día ${dayItem.day} (abre el ${formatDayDateLabel(dayItem.date)})`
+        );
+        window.setTimeout(() => setShakingDay(null), 380);
 
-      if (noticeTimer.current) window.clearTimeout(noticeTimer.current);
-      noticeTimer.current = window.setTimeout(() => {
-        setLockedNotice(null);
-      }, 2600);
-      return;
-    }
+        if (noticeTimer.current) window.clearTimeout(noticeTimer.current);
+        noticeTimer.current = window.setTimeout(() => {
+          setLockedNotice(null);
+        }, 2600);
+        return;
+      }
 
-    onOpenDay(dayItem);
-  };
+      onOpenDay(dayItem);
+    },
+    [devPreview, onOpenDay]
+  );
 
   return (
-    <motion.section
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.22 }}
+    <section
       className="px-4 pt-6 pb-28"
       style={{ paddingTop: 'max(24px, env(safe-area-inset-top))' }}
     >
       {/* Cabecera con contador regresivo */}
       <header className="mb-5 flex flex-col items-center text-center">
-        <button
-          type="button"
-          onClick={handleHeaderSecretTap}
-          className="font-display-serif cursor-default text-[19px] font-bold tracking-[-0.02em] text-[#D63333] select-none focus:outline-none"
-          title="Toca 5 veces para activar el modo prueba"
-        >
-          {countdown.isChristmas ? 'Feliz Navidad' : 'Para Navidad'}
-        </button>
-
-        <div
-          className="mt-2 flex items-start justify-center gap-2.5 select-none"
-          aria-label={`Faltan ${countdown.days} días, ${countdown.hours} horas y ${countdown.minutes} minutos para Navidad`}
-        >
-          <div className="flex flex-col items-center">
-            <span className="font-display-serif text-[42px] leading-[0.9] font-black text-[#D63333] tabular-nums">
-              {countdown.days}
-            </span>
-            <span className="font-editorial-script mt-0.5 text-[23px] leading-none text-[#145338]">
-              días
-            </span>
-          </div>
-
-          <span
-            aria-hidden="true"
-            className="font-display-serif mt-0.5 text-[34px] leading-[0.9] font-black text-[#D63333]"
-          >
-            :
-          </span>
-
-          <div className="flex flex-col items-center">
-            <span className="font-display-serif text-[42px] leading-[0.9] font-black text-[#D63333] tabular-nums">
-              {countdown.hours}
-            </span>
-            <span className="font-editorial-script mt-0.5 text-[23px] leading-none text-[#145338]">
-              horas
-            </span>
-          </div>
-
-          <span
-            aria-hidden="true"
-            className="font-display-serif mt-0.5 text-[34px] leading-[0.9] font-black text-[#D63333]"
-          >
-            :
-          </span>
-
-          <div className="flex flex-col items-center">
-            <span className="font-display-serif text-[42px] leading-[0.9] font-black text-[#D63333] tabular-nums">
-              {countdown.minutes}
-            </span>
-            <span className="font-editorial-script mt-0.5 text-[23px] leading-none text-[#145338]">
-              minutos
-            </span>
-          </div>
-        </div>
+        <ChristmasCountdown onSecretHeaderTap={handleHeaderSecretTap} />
 
         {/* Banner discreto si el modo preview/dev está activo */}
         <AnimatePresence>
@@ -198,6 +133,6 @@ export const CalendarScreen: React.FC<CalendarScreenProps> = ({
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.section>
+    </section>
   );
 };

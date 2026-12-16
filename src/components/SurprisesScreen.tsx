@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Gift } from 'lucide-react';
 import type { AdventDay } from '../types/advent';
 import { VintageTicket } from './VintageTicket';
@@ -24,11 +23,7 @@ export const SurprisesScreen: React.FC<SurprisesScreenProps> = ({
   const unlockedItems = days.filter((item) => openedDays.includes(item.day));
 
   return (
-    <motion.section
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.22 }}
+    <section
       className="px-5 pt-7 pb-28"
       style={{ paddingTop: 'max(28px, env(safe-area-inset-top))' }}
     >
@@ -77,6 +72,6 @@ export const SurprisesScreen: React.FC<SurprisesScreenProps> = ({
           ))}
         </div>
       )}
-    </motion.section>
+    </section>
   );
 };

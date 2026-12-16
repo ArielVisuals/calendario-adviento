@@ -4,6 +4,7 @@ export interface CountdownParts {
   days: string;
   hours: string;
   minutes: string;
+  seconds: string;
   isChristmas: boolean;
 }
 
@@ -11,19 +12,25 @@ const CHRISTMAS_MONTH_INDEX = 11; // Diciembre (0-indexed)
 const CHRISTMAS_DAY = 25;
 
 /**
- * Calcula días, horas y minutos restantes hasta el 25 de diciembre.
+ * Calcula días, horas, minutos y segundos restantes hasta el 25 de diciembre.
  * Si ya pasó el 25 de diciembre del año en curso, apunta al siguiente.
  */
 export function getCountdownToChristmas(now = new Date()): CountdownParts {
   const year = now.getFullYear();
   let target = new Date(year, CHRISTMAS_MONTH_INDEX, CHRISTMAS_DAY, 0, 0, 0, 0);
 
-  // Durante todo el 25 de diciembre mostramos 00:00:00 y estado festivo
+  // Durante todo el 25 de diciembre mostramos 00:00:00:00 y estado festivo
   const isChristmasDay =
     now.getMonth() === CHRISTMAS_MONTH_INDEX && now.getDate() === CHRISTMAS_DAY;
 
   if (isChristmasDay) {
-    return { days: '00', hours: '00', minutes: '00', isChristmas: true };
+    return {
+      days: '00',
+      hours: '00',
+      minutes: '00',
+      seconds: '00',
+      isChristmas: true,
+    };
   }
 
   if (now.getTime() > target.getTime()) {
@@ -31,15 +38,17 @@ export function getCountdownToChristmas(now = new Date()): CountdownParts {
   }
 
   const diffMs = Math.max(0, target.getTime() - now.getTime());
-  const totalMinutes = Math.floor(diffMs / 60000);
-  const days = Math.floor(totalMinutes / (60 * 24));
-  const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
-  const minutes = totalMinutes % 60;
+  const totalSeconds = Math.floor(diffMs / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
 
   return {
     days: String(days).padStart(2, '0'),
     hours: String(hours).padStart(2, '0'),
     minutes: String(minutes).padStart(2, '0'),
+    seconds: String(seconds).padStart(2, '0'),
     isChristmas: false,
   };
 }

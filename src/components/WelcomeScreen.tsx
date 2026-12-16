@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { WELCOME_CONTENT } from '../data/adventDays';
-import { ChristmasTreeIllustration } from './illustrations/ChristmasTreeIllustration';
 
 interface WelcomeScreenProps {
   onStart: () => void;
@@ -10,25 +9,34 @@ interface WelcomeScreenProps {
 export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onStart }) => {
   return (
     <motion.section
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -8 }}
-      transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
-      className="flex min-h-full flex-col items-center justify-between px-6 pt-7 pb-10 text-center"
+      initial={false}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+      className="no-scrollbar absolute inset-0 z-35 flex min-h-full flex-col items-center justify-between overflow-y-auto bg-[#F4F1E8] bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,253,248,0.55)_0%,rgba(232,224,206,0.25)_100%)] px-6 pt-7 pb-10 text-center"
       style={{
         paddingTop: 'max(28px, env(safe-area-inset-top))',
         paddingBottom: 'max(36px, env(safe-area-inset-bottom))',
       }}
     >
       {/* Ilustración editorial del árbol nevado */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.96, y: 8 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ type: 'spring', bounce: 0, duration: 0.55 }}
-        className="mt-1 flex w-full items-center justify-center"
-      >
-        <ChristmasTreeIllustration className="h-auto w-[245px] max-w-[74%] select-none" />
-      </motion.div>
+      <div className="mt-1 flex w-full items-center justify-center">
+        <img
+          src="/images/christmas-tree.jpg"
+          alt="Árbol de Navidad nevado con esferas rojas"
+          width={675}
+          height={900}
+          loading="eager"
+          decoding="sync"
+          className="h-auto w-[270px] max-w-[82%] object-contain select-none"
+          style={{
+            WebkitMaskImage:
+              'radial-gradient(ellipse 84% 88% at 50% 50%, black 74%, transparent 100%)',
+            maskImage:
+              'radial-gradient(ellipse 84% 88% at 50% 50%, black 74%, transparent 100%)',
+          }}
+        />
+      </div>
 
       {/* Bloque tipográfico bicolor + copy cálido */}
       <div className="mt-2 flex flex-col items-center">

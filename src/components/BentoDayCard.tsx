@@ -39,7 +39,7 @@ const CHARM_POSITION: Partial<Record<CharmType, string>> = {
   star: 'top-1/2 -translate-y-1/2 left-4 w-[50px] h-[50px]',
 };
 
-export const BentoDayCard: React.FC<BentoDayCardProps> = ({
+export const BentoDayCard: React.FC<BentoDayCardProps> = React.memo(({
   dayItem,
   isAvailable,
   isOpened,
@@ -133,4 +133,4 @@ export const BentoDayCard: React.FC<BentoDayCardProps> = ({
       )}
     </motion.button>
   );
-};
+});

@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Check, Play } from 'lucide-react';
 import type { AdventDay, CouponTheme } from '../types/advent';
 
@@ -62,13 +61,7 @@ export const VintageTicket: React.FC<VintageTicketProps> = ({
   const styles = THEME_STYLES[dayItem.couponTheme];
 
   return (
-    <motion.article
-      layout
-      initial={{ opacity: 0, y: 10, scale: 0.97 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ type: 'spring', bounce: 0, duration: 0.34 }}
-      className="relative"
-    >
+    <article className="relative">
       <button
         type="button"
         onClick={() => onToggleRedeem(dayItem.day)}
@@ -173,6 +166,6 @@ export const VintageTicket: React.FC<VintageTicketProps> = ({
           </button>
         </div>
       )}
-    </motion.article>
+    </article>
   );
 };

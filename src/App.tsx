@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import type { AdventDay, TabId } from './types/advent';
 import { ADVENT_DAYS } from './data/adventDays';
@@ -35,34 +35,52 @@ export function App() {
     [openedDays, redeemedDays]
   );
 
-  const handleStart = () => {
+  const handleStart = useCallback(() => {
     saveHasEntered(true);
     setHasEntered(true);
-  };
+  }, []);
 
-  const handleRevisitWelcome = () => {
+  const handleRevisitWelcome = useCallback(() => {
     saveHasEntered(false);
     setHasEntered(false);
-  };
+  }, []);
 
-  const handleOpenDay = (dayItem: AdventDay) => {
-    const alreadyOpened = openedDays.includes(dayItem.day);
-    if (!alreadyOpened) {
-      const next = [...openedDays, dayItem.day].sort((a, b) => a - b);
-      setOpenedDays(next);
-      saveStoredNumberArray('openedDays', next);
-    }
-    setSelectedDay({ item: dayItem, justUnlocked: !alreadyOpened });
-  };
+  const handleToggleDevPreview = useCallback(() => {
+    setDevPreview((v) => !v);
+  }, []);
 
-  const handleToggleRedeem = (day: number) => {
-    const exists = redeemedDays.includes(day);
-    const next = exists
-      ? redeemedDays.filter((d) => d !== day)
-      : [...redeemedDays, day].sort((a, b) => a - b);
-    setRedeemedDays(next);
-    saveStoredNumberArray('redeemedDays', next);
-  };
+  const handleOpenDay = useCallback(
+    (dayItem: AdventDay) => {
+      const alreadyOpened = openedDays.includes(dayItem.day);
+      if (!alreadyOpened) {
+        const next = [...openedDays, dayItem.day].sort((a, b) => a - b);
+        setOpenedDays(next);
+        saveStoredNumberArray('openedDays', next);
+      }
+      setSelectedDay({ item: dayItem, justUnlocked: !alreadyOpened });
+    },
+    [openedDays]
+  );
+
+  const handleToggleRedeem = useCallback(
+    (day: number) => {
+      const exists = redeemedDays.includes(day);
+      const next = exists
+        ? redeemedDays.filter((d) => d !== day)
+        : [...redeemedDays, day].sort((a, b) => a - b);
+      setRedeemedDays(next);
+      saveStoredNumberArray('redeemedDays', next);
+    },
+    [redeemedDays]
+  );
+
+  const handlePreviewDay = useCallback((dayItem: AdventDay) => {
+    setSelectedDay({ item: dayItem, justUnlocked: false });
+  }, []);
+
+  const handleGoToCalendar = useCallback(() => {
+    setActiveTab('calendar');
+  }, []);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -70,43 +88,58 @@ export function App() {
       <div className="forest-snowflake-bg flex min-h-dvh w-full justify-center sm:items-center sm:px-4 sm:py-4">
         {/* Contenedor móvil centrado max-w-[430px] en papel crema */}
         <main className="paper-surface relative flex h-dvh w-full max-w-[430px] flex-col overflow-hidden sm:h-[min(852px,calc(100dvh-32px))] sm:rounded-[34px] sm:shadow-[0_28px_60px_-14px_rgba(7,25,16,0.65)] sm:ring-1 sm:ring-white/15">
-          <div className="no-scrollbar flex-1 overflow-y-auto">
-            <AnimatePresence mode="wait">
-              {!hasEntered ? (
-                <WelcomeScreen key="welcome" onStart={handleStart} />
-              ) : activeTab === 'calendar' ? (
-                <CalendarScreen
-                  key="calendar"
-                  days={ADVENT_DAYS}
-                  openedDays={openedDays}
-                  devPreview={devPreview}
-                  onToggleDevPreview={() => setDevPreview((v) => !v)}
-                  onOpenDay={handleOpenDay}
-                />
-              ) : activeTab === 'surprises' ? (
-                <SurprisesScreen
-                  key="surprises"
-                  days={ADVENT_DAYS}
-                  openedDays={openedDays}
-                  redeemedDays={redeemedDays}
-                  onToggleRedeem={handleToggleRedeem}
-                  onPreviewDay={(dayItem) =>
-                    setSelectedDay({ item: dayItem, justUnlocked: false })
-                  }
-                  onGoToCalendar={() => setActiveTab('calendar')}
-                />
-              ) : (
-                <NotesScreen
-                  key="notes"
-                  openedCount={openedDays.length}
-                  redeemedCount={redeemedDays.length}
-                  totalDays={ADVENT_DAYS.length}
-                  devPreview={devPreview}
-                  onToggleDevPreview={() => setDevPreview((v) => !v)}
-                  onRevisitWelcome={handleRevisitWelcome}
-                />
-              )}
-            </AnimatePresence>
+          {/* Paneles persistentes para evitar parpadeos al cambiar de pestaña */}
+          <div className="relative flex-1 overflow-hidden">
+            <div
+              aria-hidden={!hasEntered || activeTab !== 'calendar'}
+              className={`no-scrollbar absolute inset-0 overflow-y-auto transition-opacity duration-150 ease-out ${
+                hasEntered && activeTab === 'calendar'
+                  ? 'visible pointer-events-auto z-10 opacity-100'
+                  : 'invisible pointer-events-none z-0 opacity-0'
+              }`}
+            >
+              <CalendarScreen
+                days={ADVENT_DAYS}
+                openedDays={openedDays}
+                devPreview={devPreview}
+                onToggleDevPreview={handleToggleDevPreview}
+                onOpenDay={handleOpenDay}
+              />
+            </div>
+
+            <div
+              aria-hidden={!hasEntered || activeTab !== 'surprises'}
+              className={`no-scrollbar absolute inset-0 overflow-y-auto transition-opacity duration-150 ease-out ${
+                hasEntered && activeTab === 'surprises'
+                  ? 'visible pointer-events-auto z-10 opacity-100'
+                  : 'invisible pointer-events-none z-0 opacity-0'
+              }`}
+            >
+              <SurprisesScreen
+                days={ADVENT_DAYS}
+                openedDays={openedDays}
+                redeemedDays={redeemedDays}
+                onToggleRedeem={handleToggleRedeem}
+                onPreviewDay={handlePreviewDay}
+                onGoToCalendar={handleGoToCalendar}
+              />
+            </div>
+
+            <div
+              aria-hidden={!hasEntered || activeTab !== 'notes'}
+              className={`no-scrollbar absolute inset-0 overflow-y-auto transition-opacity duration-150 ease-out ${
+                hasEntered && activeTab === 'notes'
+                  ? 'visible pointer-events-auto z-10 opacity-100'
+                  : 'invisible pointer-events-none z-0 opacity-0'
+              }`}
+            >
+              <NotesScreen
+                openedCount={openedDays.length}
+                redeemedCount={redeemedDays.length}
+                totalDays={ADVENT_DAYS.length}
+                onRevisitWelcome={handleRevisitWelcome}
+              />
+            </div>
           </div>
 
           {hasEntered && (
@@ -116,6 +149,13 @@ export function App() {
               unredeemedCount={unredeemedCount}
             />
           )}
+
+          {/* Portada superpuesta para revelar el calendario sin pantalla en blanco */}
+          <AnimatePresence>
+            {!hasEntered && (
+              <WelcomeScreen key="welcome" onStart={handleStart} />
+            )}
+          </AnimatePresence>
 
           <SurpriseModal
             dayItem={selectedDay?.item ?? null}
