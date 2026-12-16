@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Film, Gift, Sparkles, X } from 'lucide-react';
+import { Download, Film, Gift, Sparkles, X } from 'lucide-react';
 import type { AdventDay } from '../types/advent';
 import { formatDayDateLabel } from '../lib/advent';
 import { HolidayCharm } from './illustrations/HolidayCharms';
@@ -92,6 +92,35 @@ export const SurpriseModal: React.FC<SurpriseModalProps> = ({
                 {dayItem.message}
               </p>
             </div>
+
+            {dayItem.imageSrc && (
+              <figure className="mt-4 rounded-[16px] border border-[#DDD2BC] bg-[#FAF8F2] p-2.5 pb-3 shadow-[0_10px_24px_-10px_rgba(32,20,12,0.3)]">
+                <img
+                  src={dayItem.imageSrc}
+                  alt={dayItem.imageCaption ?? dayItem.title}
+                  loading="eager"
+                  decoding="sync"
+                  className="aspect-[3/4] w-full rounded-[10px] bg-[#E6DEC8] object-cover"
+                />
+                <div className="mt-2.5 flex items-center justify-between gap-2 px-1">
+                  {dayItem.imageCaption ? (
+                    <figcaption className="font-editorial-script text-[22px] leading-none text-[#145338]">
+                      {dayItem.imageCaption}
+                    </figcaption>
+                  ) : (
+                    <span />
+                  )}
+                  <a
+                    href={dayItem.imageSrc}
+                    download={`dia-${dayItem.day}-sorpresa.jpg`}
+                    className="tactile-press inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-full border border-[#145338]/25 bg-[#F4F1E8] px-3 py-1 text-[11px] font-semibold text-[#145338] hover:bg-[#E6DEC8]/70"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    Guardar
+                  </a>
+                </div>
+              </figure>
+            )}
 
             {dayItem.videoSrc && (
               <div className="mt-4 overflow-hidden rounded-[16px] border border-[#D8CCB4] bg-[#17120F] shadow-[0_8px_20px_-8px_rgba(20,14,10,0.35)]">

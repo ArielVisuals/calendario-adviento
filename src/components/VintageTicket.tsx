@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, Play } from 'lucide-react';
+import { Camera, Check, Play } from 'lucide-react';
 import type { AdventDay, CouponTheme } from '../types/advent';
 
 interface VintageTicketProps {
@@ -154,15 +154,24 @@ export const VintageTicket: React.FC<VintageTicketProps> = ({
         </div>
       </button>
 
-      {dayItem.videoSrc && onPreviewDay && (
+      {(dayItem.videoSrc || dayItem.imageSrc) && onPreviewDay && (
         <div className="mt-1.5 flex justify-end px-1">
           <button
             type="button"
             onClick={() => onPreviewDay(dayItem)}
             className="tactile-press inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full border border-[#145338]/25 bg-[#FAF7EE] px-3 py-1 text-[11.5px] font-semibold text-[#145338] shadow-xs hover:bg-[#E6DEC8]/60"
           >
-            <Play className="h-3 w-3 fill-current" />
-            Ver video del día {dayItem.day}
+            {dayItem.videoSrc ? (
+              <>
+                <Play className="h-3 w-3 fill-current" />
+                Ver video del día {dayItem.day}
+              </>
+            ) : (
+              <>
+                <Camera className="h-3 w-3" />
+                Ver foto del día {dayItem.day}
+              </>
+            )}
           </button>
         </div>
       )}

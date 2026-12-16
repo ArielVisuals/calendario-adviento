@@ -14,6 +14,7 @@ import { SurprisesScreen } from './components/SurprisesScreen';
 import { NotesScreen } from './components/NotesScreen';
 import { FloatingBottomNav } from './components/FloatingBottomNav';
 import { SurpriseModal } from './components/SurpriseModal';
+import { LockedDayModal } from './components/LockedDayModal';
 
 export function App() {
   const [hasEntered, setHasEntered] = useState<boolean>(() => loadHasEntered());
@@ -29,6 +30,7 @@ export function App() {
     item: AdventDay;
     justUnlocked: boolean;
   } | null>(null);
+  const [lockedDay, setLockedDay] = useState<AdventDay | null>(null);
 
   const unredeemedCount = useMemo(
     () => openedDays.filter((day) => !redeemedDays.includes(day)).length,
@@ -104,6 +106,7 @@ export function App() {
                 devPreview={devPreview}
                 onToggleDevPreview={handleToggleDevPreview}
                 onOpenDay={handleOpenDay}
+                onLockedDay={setLockedDay}
               />
             </div>
 
@@ -165,6 +168,11 @@ export function App() {
               setSelectedDay(null);
               setActiveTab('surprises');
             }}
+          />
+
+          <LockedDayModal
+            dayItem={lockedDay}
+            onClose={() => setLockedDay(null)}
           />
         </main>
       </div>

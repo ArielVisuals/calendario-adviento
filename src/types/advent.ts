@@ -51,6 +51,10 @@ export interface AdventDay {
   videoSrc?: string;
   /** Etiqueta breve opcional para el reproductor de video */
   videoCaption?: string;
+  /** Ruta pública opcional de imagen/foto (ej. "/images/familia-dia4.jpg") */
+  imageSrc?: string;
+  /** Pie de foto breve opcional */
+  imageCaption?: string;
   /** Marca temporal de Fase 1 antes de llenar los 24 regalos reales */
   isPlaceholder?: boolean;
 }

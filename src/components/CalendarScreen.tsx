@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Eye, EyeOff } from 'lucide-react';
 import type { AdventDay } from '../types/advent';
-import { formatDayDateLabel, isDayAvailable } from '../lib/advent';
+import { isDayAvailable } from '../lib/advent';
 import { BentoDayCard } from './BentoDayCard';
 import { ChristmasCountdown } from './ChristmasCountdown';
 
@@ -12,6 +12,7 @@ interface CalendarScreenProps {
   devPreview: boolean;
   onToggleDevPreview: () => void;
   onOpenDay: (dayItem: AdventDay) => void;
+  onLockedDay: (dayItem: AdventDay) => void;
 }
 
 export const CalendarScreen: React.FC<CalendarScreenProps> = ({
@@ -20,18 +21,16 @@ export const CalendarScreen: React.FC<CalendarScreenProps> = ({
   devPreview,
   onToggleDevPreview,
   onOpenDay,
+  onLockedDay,
 }) => {
   const [shakingDay, setShakingDay] = useState<number | null>(null);
-  const [lockedNotice, setLockedNotice] = useState<string | null>(null);
 
   const secretTapCount = useRef(0);
   const secretTapTimer = useRef<number | null>(null);
-  const noticeTimer = useRef<number | null>(null);
 
   useEffect(() => {
     return () => {
       if (secretTapTimer.current) window.clearTimeout(secretTapTimer.current);
-      if (noticeTimer.current) window.clearTimeout(noticeTimer.current);
     };
   }, []);
 
@@ -53,21 +52,14 @@ export const CalendarScreen: React.FC<CalendarScreenProps> = ({
       const available = isDayAvailable(dayItem, devPreview);
       if (!available) {
         setShakingDay(dayItem.day);
-        setLockedNotice(
-          `Aún falta para el día ${dayItem.day} (abre el ${formatDayDateLabel(dayItem.date)})`
-        );
         window.setTimeout(() => setShakingDay(null), 380);
-
-        if (noticeTimer.current) window.clearTimeout(noticeTimer.current);
-        noticeTimer.current = window.setTimeout(() => {
-          setLockedNotice(null);
-        }, 2600);
+        onLockedDay(dayItem);
         return;
       }
 
       onOpenDay(dayItem);
     },
-    [devPreview, onOpenDay]
+    [devPreview, onOpenDay, onLockedDay]
   );
 
   return (
@@ -117,22 +109,6 @@ export const CalendarScreen: React.FC<CalendarScreenProps> = ({
           />
         ))}
       </div>
-
-      {/* Aviso flotante cuando toca un día futuro */}
-      <AnimatePresence>
-        {lockedNotice && (
-          <motion.div
-            initial={{ opacity: 0, y: 14, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.95 }}
-            transition={{ type: 'spring', bounce: 0, duration: 0.28 }}
-            role="status"
-            className="pointer-events-none fixed bottom-24 left-1/2 z-40 w-[calc(100%-48px)] max-w-[360px] -translate-x-1/2 rounded-full bg-[#2A221E] px-4 py-2.5 text-center text-[12.5px] font-medium text-[#FAF8F3] shadow-lg"
-          >
-            {lockedNotice}
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 };
