@@ -41,7 +41,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     bentoSpan: '2x2',
     pattern: 'mint-stripes',
     charm: 'gingerbread',
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     day: 2,
@@ -57,7 +57,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     couponTheme: 'kraft',
     bentoSpan: '1x1',
     pattern: 'forest-stars',
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     day: 3,

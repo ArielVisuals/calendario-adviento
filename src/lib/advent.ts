@@ -63,6 +63,7 @@ export function isDayAvailable(
   now = new Date()
 ): boolean {
   if (devPreview) return true;
+  if (dayItem.isPlaceholder) return false;
 
   const [yearStr, monthStr, dayStr] = dayItem.date.split('-');
   const unlockDate = new Date(

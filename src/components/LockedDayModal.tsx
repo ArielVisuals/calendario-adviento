@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CalendarClock, Lock, X } from 'lucide-react';
+import { CalendarClock, Gift, Lock, X } from 'lucide-react';
 import type { AdventDay } from '../types/advent';
 import { formatDayDateLabel } from '../lib/advent';
 
@@ -71,14 +71,23 @@ export const LockedDayModal: React.FC<LockedDayModalProps> = ({
             </h2>
 
             <p className="mt-2.5 text-[14px] leading-relaxed text-[#574D45]">
-              Esta sorpresa sigue envuelta. Se abre el{' '}
-              {formatDayDateLabel(dayItem.date)}, así que toca esperar un
-              poquito más.
+              {dayItem.isPlaceholder
+                ? 'Todavía estoy preparando esta sorpresa para ti. Muy pronto se va a abrir aquí.'
+                : `Esta sorpresa sigue envuelta. Se abre el ${formatDayDateLabel(dayItem.date)}, así que toca esperar un poquito más.`}
             </p>
 
             <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-dashed border-[#145338]/30 bg-[#E6DEC8]/70 px-3.5 py-1 text-[11.5px] font-semibold text-[#145338]">
-              <CalendarClock className="h-3.5 w-3.5" />
-              <span>Disponible el {formatDayDateLabel(dayItem.date)}</span>
+              {dayItem.isPlaceholder ? (
+                <>
+                  <Gift className="h-3.5 w-3.5" />
+                  <span>Preparando sorpresa</span>
+                </>
+              ) : (
+                <>
+                  <CalendarClock className="h-3.5 w-3.5" />
+                  <span>Disponible el {formatDayDateLabel(dayItem.date)}</span>
+                </>
+              )}
             </div>
 
             <button

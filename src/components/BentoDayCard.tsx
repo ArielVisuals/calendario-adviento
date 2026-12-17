@@ -72,7 +72,9 @@ export const BentoDayCard: React.FC<BentoDayCardProps> = React.memo(({
           ? `Día ${dayItem.day}, abierto: ${dayItem.couponTitle}`
           : isAvailable
             ? `Abrir día ${dayItem.day}`
-            : `Día ${dayItem.day}, disponible el ${dayItem.date}`
+            : dayItem.isPlaceholder
+              ? `Día ${dayItem.day}, bloqueado (próximamente)`
+              : `Día ${dayItem.day}, disponible el ${dayItem.date}`
       }
       className={`hover-lift group relative flex cursor-pointer items-center justify-center overflow-visible rounded-[14px] ${SPAN_CLASSES[dayItem.bentoSpan]} ${PATTERN_CLASSES[dayItem.pattern]} shadow-[0_2px_6px_rgba(25,18,12,0.08)] ring-1 ring-inset ring-black/6 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#145338] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F4F1E8]`}
     >
